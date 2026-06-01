@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гостевой дом «Уютный кров»</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 15px;
+      color: #2c2c2c;
+      background: #f7f5f2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: #fff;
+      border-bottom: 2px solid #c4704a;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: #5a2d0c;
+    }
+
+    .nav-logo span {
+      color: #c4704a;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: #2c2c2c;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #c4704a;
+    }
+
+    .nav-cta {
+      background: #c4704a;
+      color: #fff !important;
+      padding: 8px 18px;
+      border-radius: 5px;
+    }
+
+    .nav-cta:hover {
+      background: #a85a35 !important;
+    }
+
+    /* Burger */
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #5a2d0c;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: #5a2d0c;
+      color: #fff;
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #e8d5c4;
+      max-width: 520px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: #c4704a;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #a85a35;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #fff;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* ===== STATS ===== */
+    .stats {
+      background: #fff;
+      border-bottom: 1px solid #e0d8d0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 24px 48px;
+      border-right: 1px solid #e0d8d0;
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-size: 30px;
+      font-weight: 700;
+      color: #c4704a;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 60px 32px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #c4704a;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #2c2c2c;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+      max-width: 500px;
+      margin-bottom: 36px;
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      background: #fff;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-img {
+      background: #f0e8d8;
+      border-radius: 10px;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      font-size: 22px;
+      margin-top: 2px;
+    }
+
+    .feature-item h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #2c2c2c;
+      margin-bottom: 2px;
+    }
+
+    .feature-item p {
+      font-size: 12px;
+      color: #777;
+    }
+
+    /* ===== ROOMS ===== */
+    .rooms {
+      background: #f7f5f2;
+    }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .room-card {
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #e0d8d0;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .room-img {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      position: relative;
+    }
+
+    .room-img.standard { background: #f0e8d8; }
+    .room-img.deluxe   { background: #dfc9a8; }
+    .room-img.suite    { background: #c4a882; }
+
+    .room-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #c4704a;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .room-info {
+      padding: 18px;
+    }
+
+    .room-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2c2c2c;
+      margin-bottom: 6px;
+    }
+
+    .room-desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .room-amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .amenity {
+      font-size: 11px;
+      background: #f7f5f2;
+      color: #5a2d0c;
+      padding: 3px 8px;
+      border-radius: 20px;
+      border: 1px solid #e0d8d0;
+    }
+
+    .room-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .room-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: #c4704a;
+    }
+
+    .room-price span {
+      font-size: 12px;
+      color: #888;
+      font-weight: 400;
+    }
+
+    .btn-sm {
+      background: #f0e8d8;
+      color: #5a2d0c;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      background: #c4704a;
+      color: #fff;
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery {
+      background: #2c2c2c;
+    }
+
+    .gallery .section-title {
+      color: #fff;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 160px 160px;
+      gap: 10px;
+    }
+
+    .gallery-item {
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+    }
+
+    .gallery-item:nth-child(1) { background: #5a2d0c; grid-row: span 2; font-size: 70px; }
+    .gallery-item:nth-child(2) { background: #7a4020; }
+    .gallery-item:nth-child(3) { background: #9a5830; }
+    .gallery-item:nth-child(4) { background: #b07048; }
+    .gallery-item:nth-child(5) { background: #c49060; }
+
+    /* ===== BOOKING ===== */
+    .booking {
+      background: #fff;
+    }
+
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .booking-info h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2c2c2c;
+      margin-bottom: 12px;
+    }
+
+    .booking-info p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-list li {
+      font-size: 14px;
+      color: #2c2c2c;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .contact-list li span:first-child {
+      font-size: 20px;
+    }
+
+    .booking-form {
+      background: #f7f5f2;
+      border: 1px solid #e0d8d0;
+      border-radius: 8px;
+      padding: 28px;
+    }
+
+    .booking-form h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #2c2c2c;
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #5a2d0c;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d0c8c0;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: #2c2c2c;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #c4704a;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .price-box {
+      background: #fff;
+      border: 1px solid #d0c8c0;
+      border-radius: 5px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .price-box.show {
+      display: block;
+    }
+
+    .price-box p {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 2px;
+    }
+
+    .price-box strong {
+      font-size: 22px;
+      color: #c4704a;
+      font-weight: 700;
+    }
+
+    .btn-book {
+      width: 100%;
+      background: #c4704a;
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-book:hover {
+      background: #a85a35;
+    }
+
+    /* ===== REVIEWS ===== */
+    .reviews {
+      background: #f7f5f2;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .review-card {
+      background: #fff;
+      border: 1px solid #e0d8d0;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .stars {
+      color: #c4704a;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .review-text {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #c4704a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .review-author h4 {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .review-author p {
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #2c2c2c;
+      color: #aaa;
+      padding: 40px 32px 24px;
+    }
+
+    .footer-grid {
+      max-width: 1060px;
+      margin: 0 auto 28px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+    }
+
+    .footer-logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .footer-logo span {
+      color: #c4704a;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 8px;
+    }
+
+    .footer-col ul li a {
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .footer-col ul li a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      max-width: 1060px;
+      margin: 0 auto;
+      border-top: 1px solid #404040;
+      padding-top: 20px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,0.5);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 8px;
+      padding: 32px;
+      max-width: 460px;
+      width: 100%;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #888;
+    }
+
+    .modal h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2c2c2c;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .modal-amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .modal-price {
+      font-size: 26px;
+      font-weight: 700;
+      color: #c4704a;
+      margin-bottom: 18px;
+    }
+
+    .modal-price span {
+      font-size: 13px;
+      color: #888;
+      font-weight: 400;
+    }
+
+    .btn-modal-book {
+      width: 100%;
+      background: #c4704a;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-modal-book:hover {
+      background: #a85a35;
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 300;
+      background: #2c2c2c;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-size: 13px;
+      max-width: 320px;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 860px) {
+      .rooms-grid       { grid-template-columns: 1fr 1fr; }
+      .about-grid       { grid-template-columns: 1fr; gap: 32px; }
+      .booking-wrap     { grid-template-columns: 1fr; gap: 32px; }
+      .reviews-grid     { grid-template-columns: 1fr 1fr; }
+      .gallery-grid     { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:nth-child(1) { grid-row: span 1; font-size: 44px; }
+      .footer-grid      { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+
+    @media (max-width: 580px) {
+      nav               { padding: 0 16px; }
+      .nav-links        { display: none; }
+      .nav-links.open   {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 60px; left: 0; right: 0;
+        background: #fff;
+        border-bottom: 1px solid #e0d8d0;
+        padding: 16px 20px;
+        gap: 14px;
+        z-index: 99;
+      }
+      .burger           { display: flex; }
+      section           { padding: 40px 16px; }
+      .hero             { padding: 50px 16px; }
+      .hero h1          { font-size: 26px; }
+      .stats            { flex-direction: column; }
+      .stat             { border-right: none; border-bottom: 1px solid #e0d8d0; padding: 16px 24px; }
+      .stat:last-child  { border-bottom: none; }
+      .rooms-grid       { grid-template-columns: 1fr; }
+      .reviews-grid     { grid-template-columns: 1fr; }
+      .gallery-grid     { grid-template-columns: 1fr; }
+      .form-row         { grid-template-columns: 1fr; }
+      .footer-grid      { grid-template-columns: 1fr; gap: 20px; }
+      footer            { padding: 28px 16px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Уютный <span>Кров</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#rooms">Номера</a></li>
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#booking" class="nav-cta">Забронировать</a></li>
+  </ul>
+  <button class="burger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Гостевой дом «Уютный Кров»</h1>
+  <p>Уютное место для отдыха — домашняя атмосфера, чистые номера и забота о каждом госте.</p>
+  <div class="hero-btns">
+    <a href="#booking" class="btn btn-primary">Забронировать номер</a>
+    <a href="#rooms"   class="btn btn-outline">Смотреть номера</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Лет работы</div></div>
+  <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Гостей в год</div></div>
+  <div class="stat"><div class="stat-num">8</div><div class="stat-label">Номеров</div></div>
+  <div class="stat"><div class="stat-num">4.9 ★</div><div class="stat-label">Рейтинг</div></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">🏡</div>
+      <div>
+        <div class="section-label">О нашем доме</div>
+        <h2 class="section-title">Семейный гостевой дом с домашней атмосферой</h2>
+        <p class="section-sub">Мы принимаем гостей уже более 12 лет. Каждое утро — свежие завтраки, уютные комнаты и внимательный персонал.</p>
+        <div class="features">
+          <div class="feature-item">
+            <div class="feature-icon">🌅</div>
+            <div><h4>Красивые виды</h4><p>Панорама на природу</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🍳</div>
+            <div><h4>Домашние завтраки</h4><p>Свежая выпечка ежедневно</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🌿</div>
+            <div><h4>Сад и терраса</h4><p>Зона отдыха на воздухе</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔒</div>
+            <div><h4>Безопасность</h4><p>Охраняемая территория</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms" id="rooms">
+  <div class="container">
+    <div class="section-label">Наши номера</div>
+    <h2 class="section-title">Выберите подходящий номер</h2>
+    <p class="section-sub">8 уютных номеров трёх категорий на любой бюджет.</p>
+    <div class="rooms-grid" id="roomsGrid"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-label" style="color:#d4b896">Галерея</div>
+    <h2 class="section-title" style="margin-bottom:24px">Фотографии гостевого дома</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item">🏡</div>
+      <div class="gallery-item">🛏️</div>
+      <div class="gallery-item">🌿</div>
+      <div class="gallery-item">🍳</div>
+      <div class="gallery-item">🌅</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="container">
+    <div class="booking-wrap">
+      <div class="booking-info">
+        <div class="section-label">Бронирование</div>
+        <h3>Забронируйте номер</h3>
+        <p>Заполните форму — мы подтвердим бронирование в течение 2 часов и вышлем детали на email.</p>
+        <ul class="contact-list">
+          <li><span>📞</span><span>+7 (862) 123-45-67</span></li>
+          <li><span>✉️</span><span>info@uytny-krov.ru</span></li>
+          <li><span>📍</span><span>ул. Садовая, 14, Ставрополь</span></li>
+        </ul>
+      </div>
+      <div class="booking-form">
+        <h3>Форма бронирования</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Имя</label>
+            <input type="text" id="guestName" placeholder="Ваше имя">
+          </div>
+          <div class="form-group">
+            <label>Фамилия</label>
+            <input type="text" id="guestSurname" placeholder="Фамилия">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="guestEmail" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="tel" id="guestPhone" placeholder="+7 (___) ___-__-__">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Дата заезда</label>
+            <input type="date" id="checkIn">
+          </div>
+          <div class="form-group">
+            <label>Дата выезда</label>
+            <input type="date" id="checkOut">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Тип номера</label>
+          <select id="roomType" onchange="updatePrice()">
+            <option value="">— Выберите номер —</option>
+            <option value="standard" data-price="2500">Стандарт — 2 500 ₽/ночь</option>
+            <option value="deluxe"   data-price="3800">Делюкс — 3 800 ₽/ночь</option>
+            <option value="suite"    data-price="5500">Люкс — 5 500 ₽/ночь</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Пожелания</label>
+          <textarea id="wishes" placeholder="Особые пожелания..."></textarea>
+        </div>
+        <div class="price-box" id="priceBox">
+          <p>Предварительная стоимость:</p>
+          <strong id="totalPrice">—</strong>
+        </div>
+        <button class="btn-book" onclick="submitBooking()">Отправить заявку</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-label">Отзывы</div>
+    <h2 class="section-title">Что говорят наши гости</h2>
+    <p class="section-sub" style="margin-bottom:28px">Мнения реальных гостей.</p>
+    <div class="reviews-grid" id="reviewsGrid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">Уютный <span>Кров</span></span>
+      <p>Семейный гостевой дом. Приезжайте — и вы непременно вернётесь снова.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#rooms">Номера</a></li>
+        <li><a href="#gallery">Галерея</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#booking">Бронирование</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Информация</h4>
+      <ul>
+        <li><a href="#">Правила проживания</a></li>
+        <li><a href="#">Политика отмены</a></li>
+        <li><a href="#">Контакты</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Гостевой дом «Уютный Кров». Все права защищены.</span>
+    <span>Учебный проект</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modalName"></h3>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-amenities" id="modalAmenities"></div>
+    <div class="modal-price" id="modalPrice"></div>
+    <button class="btn-modal-book" onclick="bookFromModal()">Забронировать этот номер</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'guest_house_bookings';
+
+  const rooms = [
+    {
+      id: 'standard',
+      name: 'Стандартный номер',
+      type: 'standard',
+      desc: 'Уютный номер с удобной кроватью, рабочим столом и всем необходимым для комфортного отдыха.',
+      price: 2500,
+      emoji: '🛏️',
+      badge: 'Популярный',
+      amenities: ['Wi-Fi', 'ТВ', 'Душ', 'Кондиционер']
+    },
+    {
+      id: 'deluxe',
+      name: 'Делюкс номер',
+      type: 'deluxe',
+      desc: 'Просторный номер с видом на сад, двуспальной кроватью и расширенным набором удобств.',
+      price: 3800,
+      emoji: '🌿',
+      badge: 'Хит',
+      amenities: ['Wi-Fi', 'ТВ', 'Ванна', 'Кондиционер', 'Балкон', 'Мини-бар']
+    },
+    {
+      id: 'suite',
+      name: 'Люкс',
+      type: 'suite',
+      desc: 'Двухкомнатный номер с отдельной гостиной, джакузи и панорамным видом.',
+      price: 5500,
+      emoji: '✨',
+      badge: 'Люкс',
+      amenities: ['Wi-Fi', 'Smart TV', 'Джакузи', 'Кондиционер', 'Балкон', 'Мини-бар', 'Гостиная']
+    }
+  ];
+
+  const reviews = [
+    { name: 'Анна К.', city: 'Москва',
+      text: 'Замечательный гостевой дом! Очень уютно, хозяева встретили как родных. Завтраки просто объедение.', stars: 5 },
+    { name: 'Дмитрий М.', city: 'Краснодар',
+      text: 'Отличное соотношение цены и качества. Номер чистый и просторный. Вернёмся обязательно!', stars: 5 },
+    { name: 'Елена В.', city: 'Ростов-на-Дону',
+      text: 'Прекрасное место для отдыха. Тихо, спокойно, красивый сад. Персонал очень внимательный.', stars: 5 }
+  ];
+
+  // Render rooms
+  function renderRooms() {
+    document.getElementById('roomsGrid').innerHTML = rooms.map(r => `
+      <div class="room-card" onclick="openModal('${r.id}')">
+        <div class="room-img ${r.type}">
+          ${r.emoji}
+          <span class="room-badge">${r.badge}</span>
+        </div>
+        <div class="room-info">
+          <div class="room-name">${r.name}</div>
+          <div class="room-desc">${r.desc}</div>
+          <div class="room-amenities">
+            ${r.amenities.slice(0, 4).map(a => `<span class="amenity">${a}</span>`).join('')}
+          </div>
+          <div class="room-footer">
+            <div class="room-price">${r.price.toLocaleString('ru')} ₽ <span>/ ночь</span></div>
+            <button class="btn-sm">Подробнее</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Render reviews
+  function renderReviews() {
+    document.getElementById('reviewsGrid').innerHTML = reviews.map(r => `
+      <div class="review-card">
+        <div class="stars">${'★'.repeat(r.stars)}</div>
+        <div class="review-text">"${r.text}"</div>
+        <div class="review-author">
+          <div class="review-avatar">${r.name[0]}</div>
+          <div>
+            <h4>${r.name}</h4>
+            <p>${r.city}</p>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Modal
+  let currentRoomId = null;
+
+  function openModal(id) {
+    const r = rooms.find(x => x.id === id);
+    if (!r) return;
+    currentRoomId = id;
+    document.getElementById('modalName').textContent = r.name;
+    document.getElementById('modalDesc').textContent = r.desc;
+    document.getElementById('modalPrice').innerHTML = `${r.price.toLocaleString('ru')} ₽ <span>/ ночь</span>`;
+    document.getElementById('modalAmenities').innerHTML =
+      r.amenities.map(a => `<span class="amenity">${a}</span>`).join('');
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function bookFromModal() {
+    closeModal();
+    const sel = document.getElementById('roomType');
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === currentRoomId) { sel.selectedIndex = i; break; }
+    }
+    updatePrice();
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Price calculation
+  function updatePrice() {
+    const sel = document.getElementById('roomType');
+    const checkIn  = document.getElementById('checkIn').value;
+    const checkOut = document.getElementById('checkOut').value;
+    const box = document.getElementById('priceBox');
+    const total = document.getElementById('totalPrice');
+
+    if (!sel.value) { box.classList.remove('show'); return; }
+
+    const pricePerNight = parseInt(sel.options[sel.selectedIndex].dataset.price);
+
+    if (checkIn && checkOut) {
+      const nights = Math.round((new Date(checkOut) - new Date(checkIn)) / 86400000);
+      if (nights > 0) {
+        total.textContent = `${(pricePerNight * nights).toLocaleString('ru')} ₽ (${nights} ночей × ${pricePerNight.toLocaleString('ru')} ₽)`;
+        box.classList.add('show');
+        return;
+      }
+    }
+    total.textContent = `${pricePerNight.toLocaleString('ru')} ₽ / ночь`;
+    box.classList.add('show');
+  }
+
+  document.getElementById('checkIn').addEventListener('change', updatePrice);
+  document.getElementById('checkOut').addEventListener('change', updatePrice);
+
+  // Date min
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('checkIn').min  = today;
+  document.getElementById('checkOut').min = today;
+
+  // Submit booking
+  function submitBooking() {
+    const fields = ['guestName','guestSurname','guestEmail','guestPhone','checkIn','checkOut'];
+    const vals = {};
+    for (const f of fields) {
+      vals[f] = document.getElementById(f).value.trim();
+      if (!vals[f]) { showToast('⚠ Заполните все обязательные поля'); return; }
+    }
+    if (!document.getElementById('roomType').value) {
+      showToast('⚠ Выберите тип номера'); return;
+    }
+    if (new Date(vals.checkOut) <= new Date(vals.checkIn)) {
+      showToast('⚠ Дата выезда должна быть позже даты заезда'); return;
+    }
+
+    const booking = {
+      id: Date.now().toString(36),
+      name: vals.guestName + ' ' + vals.guestSurname,
+      email: vals.guestEmail,
+      phone: vals.guestPhone,
+      checkIn: vals.checkIn,
+      checkOut: vals.checkOut,
+      roomType: document.getElementById('roomType').value,
+      wishes: document.getElementById('wishes').value,
+      createdAt: new Date().toISOString()
+    };
+
+    let bookings = [];
+    try { bookings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) {}
+    bookings.push(booking);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+
+    // Clear form
+    fields.forEach(f => document.getElementById(f).value = '');
+    document.getElementById('roomType').selectedIndex = 0;
+    document.getElementById('wishes').value = '';
+    document.getElementById('priceBox').classList.remove('show');
+
+    showToast('✓ Заявка отправлена! Мы свяжемся с вами в течение 2 часов.');
+  }
+
+  // Toast
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  // Burger menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Init
+  renderRooms();
+  renderReviews();
+</script>
+</body>
+</html>
